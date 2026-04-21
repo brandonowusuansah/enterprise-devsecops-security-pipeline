@@ -1,0 +1,21 @@
+- name: Basic local setup
+  hosts: prod
+  become: false
+
+  tasks:
+    - name: Check that curl is installed
+      ansible.builtin.command: which curl
+      register: curl_check
+      changed_when: false
+
+    - name: Create a managed security note
+      ansible.builtin.copy:
+        dest: /tmp/devsecops-security-note.txt
+        content: |
+          This file is managed by Ansible.
+          Project: Enterprise DevSecOps Security Pipeline
+        mode: '0644'
+
+    - name: Show curl path
+      ansible.builtin.debug:
+        var: curl_check.stdout

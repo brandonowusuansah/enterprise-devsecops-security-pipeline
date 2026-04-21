@@ -1,0 +1,20 @@
+
+PLAY [Basic local setup] *******************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Check that curl is installed] ********************************************
+ok: [localhost]
+
+TASK [Create a managed security note] ******************************************
+ok: [localhost]
+
+TASK [Show curl path] **********************************************************
+ok: [localhost] => {
+    "curl_check.stdout": "/usr/bin/curl"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
