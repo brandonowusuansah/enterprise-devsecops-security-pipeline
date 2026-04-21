@@ -1,51 +1,96 @@
 # Enterprise DevSecOps Security Pipeline
 
-End-to-end DevSecOps security automation project demonstrating practical secure CI/CD workflows across source code analysis, dependency risk detection, secret scanning, dynamic web application testing, and machine-readable reporting.
+This project is a hands-on demonstration of how I approach security in modern DevOps environments.
 
-## What This Project Demonstrates
+Instead of treating security as a separate phase, this project shows how it can be integrated directly into the development and deployment workflow using real tools and automation.
 
-- Static Application Security Testing (SAST) with Brakeman
-- Secrets scanning with detect-secrets
-- Software Composition Analysis (SCA) with Safety
-- Dynamic Application Security Testing (DAST) with OWASP ZAP
-- GitLab CI pipeline design with artifact-based reporting
-- Non-blocking security checks for risk-based triage
+---
+
+## What I Built
+
+I created a simple but complete DevSecOps pipeline that covers multiple layers of security:
+
+- Scanning application code for vulnerabilities (SAST)
+- Detecting exposed secrets in files
+- Checking dependencies for known security issues (SCA)
+- Scanning a running web application (DAST)
+- Automating system tasks with Ansible
+- Auditing system security configurations with InSpec
+
+Everything in this repo was run locally and produces real outputs that can be reviewed and validated.
+
+---
+
+## Tools Used
+
+- Brakeman (SAST)
+- detect-secrets (Secrets scanning)
+- Safety (Dependency scanning / SCA)
+- OWASP ZAP (DAST)
+- Ansible (Automation)
+- InSpec / Cinc Auditor (Compliance)
+- Docker (Containerization)
+
+---
 
 ## Project Structure
 
-- `apps/railsgoat/` – sample application for code scanning
-- `apps/demo-secrets/` – sample files for secret detection
-- `apps/demo-sca/` – sample dependency file for SCA
-- `scans/brakeman/` – Brakeman JSON report
-- `scans/detect-secrets-report.json` – secrets scan report
-- `scans/sca/sca-report.json` – dependency scan report
-- `scans/zap/` – ZAP HTML, XML, and JSON reports
-- `ci/gitlab/full-pipeline.yml` – example GitLab CI pipeline
-
-## Security Tools Used
-
-- Brakeman
-- detect-secrets
-- Safety
-- OWASP ZAP
-- Docker
-- Git
-- GitLab CI
-
-## Why This Matters
-
-This project shows how security can be integrated into the software delivery lifecycle without blocking engineering teams unnecessarily. Security findings are captured as artifacts for review, triage, and remediation, supporting a shift-left DevSecOps model.
+---
 
 ## Example Outputs
 
-- `scans/brakeman/brakeman-report.json`
-- `scans/detect-secrets-report.json`
-- `scans/sca/sca-report.json`
-- `scans/zap/zap-report.json`
+These are real outputs generated during testing:
 
-## Next Enhancements
+- scans/brakeman/brakeman-report.json
+- scans/detect-secrets-report.json
+- scans/sca/sca-report.json
+- scans/zap/zap-report.json
+- scans/inspec/inspec-report.json
+- scans/ansible/ansible-output.txt
 
-- Add Ansible-based OS hardening
-- Add InSpec compliance auditing
-- Add screenshots and architecture diagram
-- Publish example pipeline runs
+---
+
+## How I Think About Security
+
+One important design decision in this project is that **security scans do not automatically fail the pipeline**.
+
+In real environments:
+- Not every finding is critical
+- Some results are false positives
+- Teams need time to triage and prioritize
+
+So instead of blocking everything, this approach:
+- captures results
+- stores them as artifacts
+- allows for risk-based decision making
+
+This reflects how modern DevSecOps teams actually operate.
+
+---
+
+## Why This Project Matters
+
+This project reflects how I approach security as part of engineering, not as an afterthought.
+
+It shows that I can:
+- work with multiple security tools
+- automate checks and workflows
+- understand where each tool fits in the pipeline
+- produce outputs that can be used for auditing and improvement
+
+---
+
+## Next Steps
+
+I plan to expand this project by:
+- integrating cloud security checks (AWS-focused)
+- adding pipeline enforcement based on severity levels
+- connecting results to dashboards or reporting tools
+
+---
+
+## About Me
+
+I’m focused on building a career in DevSecOps and cloud security, with hands-on experience in securing applications, pipelines, and infrastructure.
+
+This project is part of my effort to continuously improve and apply what I learn in real scenarios.
