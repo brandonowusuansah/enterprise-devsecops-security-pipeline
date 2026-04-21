@@ -1,0 +1,52 @@
+stages:
+  - build
+  - test
+
+sast:
+  stage: build
+  image: ruby:3.2
+  script:
+    - gem install brakeman
+    - cd apps/railsgoat
+    - brakeman -f json -o ../../scans/brakeman/brakeman-report.json || true
+  artifacts:
+    when: always
+    paths:
+      - scans/brakeman/brakeman-report.json
+
+secrets-scanning:
+  stage: build
+  image: python:3.11
+  script:
+    - pip install detect-secrets
+    - detect-secrets scan > scans/detect-secrets-report.json || true
+  artifacts:
+    when: always
+    paths:
+      - scans/detect-secrets-report.json
+
+sca:
+  stage: build
+  image: python:3.11
+  script:
+    - pip install safety
+    - safety check -r apps/demo-sca/requirements.txt --json > scans/sca/sca-report.json || true
+  artifacts:
+    when: always
+    paths:
+      - scans/sca/sca-report.json
+
+dast:
+  stage: test
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker run -d -p 8000:80 nginx
+    - docker run --rm --network host -v "$CI_PROJECT_DIR/scans/zap:/zap/wrk/:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:8000 -J zap-report.json -r zap-report.html -x zap-report.xml -m 5 || true
+  artifacts:
+    when: always
+    paths:
+      - scans/zap/zap-report.json
+      - scans/zap/zap-report.xml
+      - scans/zap/zap-report.html
